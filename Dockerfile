@@ -11,7 +11,7 @@ COPY web/ ./
 RUN npm run build
 
 # 2. Server (no Android SDK here: YOMUKAI_SERVER_ONLY leaves the app module out)
-FROM gradle:9.6.0-jdk25-noble AS server
+FROM gradle:9.9.2-jdk25-noble AS server
 WORKDIR /src
 # Gradle 9.6.0 (the wrapper's version) comes in this image, and the Java 21 its toolchain asks for is copied from its
 # own image: nothing is downloaded from GitHub while building, so its hiccups cannot break the images.
