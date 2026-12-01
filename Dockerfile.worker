@@ -23,7 +23,7 @@ COPY worker/ worker/
 RUN for i in 1 2 3; do gradle :worker:installDist --console=plain -q && exit 0; sleep $((i * 30)); done; exit 1
 
 # whisper.cpp, built only when asked (a static binary, no OpenMP), plus the small multilingual model.
-FROM ubuntu:24.04 AS whisper
+FROM ubuntu:26.04 AS whisper
 ARG WITH_WHISPER=false
 ARG WHISPER_VERSION=v1.9.5
 RUN mkdir -p /out/bin /out/models && if [ "$WITH_WHISPER" = "true" ]; then \
