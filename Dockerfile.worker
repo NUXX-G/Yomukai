@@ -8,7 +8,7 @@
 # Published as ghcr.io/nuxx-g/yomukai-worker (light) and ghcr.io/nuxx-g/yomukai-worker-full (all engines).
 # Translation (LibreTranslate) runs as its own container: see docker-compose.worker.yml.
 
-FROM gradle:9.6.0-jdk25-noble AS build
+FROM gradle:9.9.2-jdk25-noble AS build
 WORKDIR /src
 # Gradle 9.6.0 (the wrapper's version) comes in this image, and the Java 21 its toolchain asks for is copied from its
 # own image: nothing is downloaded from GitHub while building, so its hiccups cannot break the images.
